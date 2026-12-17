@@ -1,0 +1,7 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block title %}Dashboard{% endblock %} | Paws & Co.</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><header class="header"><a class="logo" href="{{ url_for('index') }}">🐾 Paws & Co.</a><nav>
+<a href="{{ url_for('index') }}">Dashboard</a><a href="{{ url_for('customers') }}">Customers</a><a href="{{ url_for('pets') }}">Pets</a><a href="{{ url_for('inventory') }}">Inventory</a><a href="{{ url_for('services') }}">Services</a><a href="{{ url_for('suppliers') }}">Suppliers</a><a class="bill-link" href="{{ url_for('billing') }}">Billing</a>
+</nav></header><main class="container">
+{% with messages=get_flashed_messages() %}{% if messages %}<div class="flash">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}{% endwith %}
+{% block content %}{% endblock %}</main><footer>Made with care for every furry friend · Paws & Co.</footer></body></html>
